@@ -1,0 +1,36 @@
+app = "nestjs-fullstack-starter-api"
+primary_region = "hkg"
+
+[build]
+  dockerfile = "../../apps/api/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  API_PORT = "3000"
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+  auto_stop_machines = false
+  min_machines_running = 2
+
+  [[services.http_checks]]
+    interval = "10s"
+    timeout = "3s"
+    grace_period = "30s"
+    method = "GET"
+    path = "/health/readiness"
+    protocol = "http"
+
+  [services.concurrency]
+    type = "requests"
+    hard_limit = 200
+    soft_limit = 100
+
+[deploy]
+  strategy = "rolling"
+  wait_timeout = "5m"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

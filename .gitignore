@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+coverage/
+.nyc_output/
+.turbo/
+.fly/
+.next/
+.parcel-cache/
+.tsbuildinfo
+*.log
+routeTree.gen.ts
